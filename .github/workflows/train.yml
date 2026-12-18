@@ -1,0 +1,135 @@
+name: train
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['run/**']
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ct
+  cancel-in-progress: false
+
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: setup
+        run: |
+          set -o pipefail
+          git config user.email b@x
+          git config user.name b
+          RN=${{ github.run_number }}
+          F=logs/$RN.txt
+          mkdir -p logs
+          L(){
+            echo "$(date -u +%H:%M:%S) $*" >> $F
+            git add $F >/dev/null 2>&1 || true
+            git commit -qm l >/dev/null 2>&1 || true
+            git pull -q --rebase >/dev/null 2>&1 || true
+            git push -q >/dev/null 2>&1 || true
+            echo "LG $*"
+          }
+          L START cores=$(nproc)
+          python3 -m pip install -q numpy 2>/tmp/pip.log || L FAILnumpy $(tail -2 /tmp/pip.log)
+          python3 -c "import numpy;print('numpy',numpy.__version__)" || { L FAILnumpy_import; exit 1; }
+          python3 -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu 2>/tmp/pip2.log || L FAILtorch $(tail -2 /tmp/pip2.log)
+          python3 -c "import torch;print('torch',torch.__version__)" || { L FAILtorch_import; exit 1; }
+          wget -q -T 120 -t 2 https://aka.doubaocdn.com/s/Lmg2S8Vfj0 -O c.zip || { L FAILcode; exit 1; }
+          wget -q -T 120 -t 2 https://aka.doubaocdn.com/s/KB0DlMBZpN -O d.zip || { L FAILcorpus; exit 1; }
+          unzip -oq c.zip && unzip -oq d.zip
+          L unpacked nn=$(ls nn | wc -l) corpus=$(cat corpus/*.txt | wc -c)
+          mkdir -p /tmp/p
+          if gh release download weights -p last.pt -D /tmp/p --clobber 2>/dev/null && [ -s /tmp/p/last.pt ]; then
+            L has_prev $(du -h /tmp/p/last.pt | cut -f1)
+          else
+            wget -q -T 180 -t 2 https://aka.doubaocdn.com/s/adsKTjOcvr -O /tmp/p/last.pt || { L FAILseed; exit 1; }
+            L from_seed $(du -h /tmp/p/last.pt | cut -f1)
+          fi
+          cat > /tmp/up.py <<'PY'
+          import torch, json
+          c = torch.load('/tmp/p/last.pt', map_location='cpu')
+          sd = {k: v.float() for k, v in c['model'].items()}
+          voc = json.load(open('nn/vocab_fixed.json'))['voc']
+          if sd['tok.weight'].shape[0] != len(voc):
+              print('MISMATCH', sd['tok.weight'].shape[0], len(voc)); raise SystemExit(1)
+          if 'head.weight' in sd:
+              sd['head.weight'] = sd['tok.weight']
+          torch.save({'model': sd, 'step': int(c.get('step', 0)), 'vocab': voc}, 'nn/ckpt.pt')
+          print('LOADED step', c.get('step'), 'd', sd['tok.weight'].shape[1], 'vocab', len(voc))
+          PY
+          python3 /tmp/up.py > /tmp/up.log 2>&1 || { L FAILup $(tr '\n' ' ' < /tmp/up.log); exit 1; }
+          L $(tr '\n' ' ' < /tmp/up.log)
+
+      - name: train
+        run: |
+          cd nn
+          ARITH_ONLY=1 timeout 17800 python3 -u train_loop.py --batch 4 --d 736 --layer 6 --ctx 256 --ckpt-every 200 --lr 1.66e-4 > /tmp/t.out 2>&1 &
+          P=$!
+          cd ..
+          sleep 120
+          if kill -0 $P 2>/dev/null; then echo "LG alive $(tail -2 /tmp/t.out | tr '\n' ' ')"; else echo "LG died $(tail -8 /tmp/t.out | tr '\n' ' ')"; fi
+          while kill -0 $P 2>/dev/null; do
+            sleep 300
+            kill -0 $P 2>/dev/null || break
+            echo "LG run $(tail -1 /tmp/t.out | tr '\n' ' ')"
+          done
+          echo "LG end $(tail -3 /tmp/t.out | tr '\n' ' ')"
+
+      - name: save
+        run: |
+          set -o pipefail
+          git config user.email b@x
+          git config user.name b
+          F=logs/${{ github.run_number }}.txt
+          mkdir -p logs
+          L(){
+            echo "$(date -u +%H:%M:%S) $*" >> $F
+            git add $F >/dev/null 2>&1 || true
+            git commit -qm l >/dev/null 2>&1 || true
+            git pull -q --rebase >/dev/null 2>&1 || true
+            git push -q >/dev/null 2>&1 || true
+            echo "LG $*"
+          }
+          cat > /tmp/sv.py <<'PY'
+          import torch, json
+          c = torch.load('nn/ckpt.pt', map_location='cpu')
+          voc = json.load(open('nn/vocab_fixed.json'))['voc']
+          sd = c['model']
+          if sd['tok.weight'].shape[0] != len(voc):
+              print('BAD'); raise SystemExit(1)
+          torch.save({'model': {k: v.half() for k, v in sd.items()}, 'step': c.get('step', 0), 'vocab': c.get('vocab', voc)}, '/tmp/l.pt')
+          print('SAVE step', c.get('step'))
+          PY
+          python3 /tmp/sv.py > /tmp/sv.log 2>&1 || { L FAILsave $(tr '\n' ' ' < /tmp/sv.log); exit 1; }
+          L $(tr '\n' ' ' < /tmp/sv.log)
+          NEW=$(python3 -c "import torch;print(int(torch.load('/tmp/l.pt',map_location='cpu')['step']))")
+          OLD=$(python3 -c "import torch;print(int(torch.load('/tmp/p/last.pt',map_location='cpu')['step']))" 2>/dev/null || echo -1)
+          if [ "$NEW" -le "$OLD" ]; then
+            L skip old=$OLD new=$NEW
+          else
+            gh release create weights --title "rolling-weights" -n "chenAI 45M rolling fp16 weights" >/dev/null 2>&1 || true
+            gh release upload weights /tmp/l.pt --clobber || { L FAILupload; }
+            L stacked $OLD $NEW
+          fi
+          PYTHONPATH=nn python3 nn/ask_3d.py > /tmp/q.txt 2>&1 || true
+          tail -1 /tmp/q.txt >> $F
+          git add $F >/dev/null 2>&1 || true
+          git commit -qm q >/dev/null 2>&1 || true
+          git pull -q --rebase >/dev/null 2>&1 || true
+          git push -q >/dev/null 2>&1 || true
+          L DONE
+          curl -s -o /dev/null -w "next:%{http_code}\n" -X POST \
+            -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/${{ github.repository }}/actions/workflows/train.yml/dispatches \
+            -d '{"ref":"main"}'
