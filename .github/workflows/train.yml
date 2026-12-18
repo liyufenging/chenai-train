@@ -28,8 +28,7 @@ jobs:
           set -o pipefail
           git config user.email b@x
           git config user.name b
-          RN=${{ github.run_number }}
-          F=logs/$RN.txt
+          F=logs/${{ github.run_number }}.txt
           mkdir -p logs
           L(){
             echo "$(date -u +%H:%M:%S) $*" >> $F
@@ -72,18 +71,30 @@ jobs:
 
       - name: train
         run: |
+          set -o pipefail
+          git config user.email b@x
+          git config user.name b
+          F=logs/${{ github.run_number }}.txt
+          L(){
+            echo "$(date -u +%H:%M:%S) $*" >> $F
+            git add $F >/dev/null 2>&1 || true
+            git commit -qm l >/dev/null 2>&1 || true
+            git pull -q --rebase >/dev/null 2>&1 || true
+            git push -q >/dev/null 2>&1 || true
+            echo "R $*"
+          }
           cd nn
-          ARITH_ONLY=1 timeout 17800 python3 -u train_loop.py --batch 4 --d 736 --layer 6 --ctx 256 --ckpt-every 200 --lr 1.66e-4 > /tmp/t.out 2>&1 &
+          ARITH_ONLY=1 timeout 17600 python3 -u train_loop.py --batch 4 --d 736 --layer 6 --ctx 256 --ckpt-every 200 --lr 1.66e-4 > /tmp/t.out 2>&1 &
           P=$!
           cd ..
-          sleep 120
-          if kill -0 $P 2>/dev/null; then echo "LG alive $(tail -2 /tmp/t.out | tr '\n' ' ')"; else echo "LG died $(tail -8 /tmp/t.out | tr '\n' ' ')"; fi
+          sleep 150
+          if kill -0 $P 2>/dev/null; then L alive $(tail -2 /tmp/t.out | tr '\n' ' '); else L died $(tail -8 /tmp/t.out | tr '\n' ' '); fi
           while kill -0 $P 2>/dev/null; do
             sleep 300
             kill -0 $P 2>/dev/null || break
-            echo "LG run $(tail -1 /tmp/t.out | tr '\n' ' ')"
+            L run $(tail -1 /tmp/t.out | tr '\n' ' ')
           done
-          echo "LG end $(tail -3 /tmp/t.out | tr '\n' ' ')"
+          L end $(tail -3 /tmp/t.out | tr '\n' ' ')
 
       - name: save
         run: |
@@ -91,7 +102,6 @@ jobs:
           git config user.email b@x
           git config user.name b
           F=logs/${{ github.run_number }}.txt
-          mkdir -p logs
           L(){
             echo "$(date -u +%H:%M:%S) $*" >> $F
             git add $F >/dev/null 2>&1 || true
@@ -122,11 +132,7 @@ jobs:
             L stacked $OLD $NEW
           fi
           PYTHONPATH=nn python3 nn/ask_3d.py > /tmp/q.txt 2>&1 || true
-          tail -1 /tmp/q.txt >> $F
-          git add $F >/dev/null 2>&1 || true
-          git commit -qm q >/dev/null 2>&1 || true
-          git pull -q --rebase >/dev/null 2>&1 || true
-          git push -q >/dev/null 2>&1 || true
+          L quiz $(tail -1 /tmp/q.txt)
           L DONE
           curl -s -o /dev/null -w "next:%{http_code}\n" -X POST \
             -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
