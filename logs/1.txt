@@ -1,3 +1,4 @@
 05:10:49 START cores=4
 05:11:23 unpacked nn=11 corpus=13646385
 05:11:32 from_seed 87M
+05:11:35 LOADED step 149400 d 736 vocab 4168
