@@ -3,3 +3,4 @@
 05:11:32 from_seed 87M
 05:11:35 LOADED step 149400 d 736 vocab 4168
 10:08:38 SAVE step 159600
+10:08:48 stacked 149400 159600
