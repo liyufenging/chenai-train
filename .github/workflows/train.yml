@@ -95,13 +95,16 @@ jobs:
             L run $(tail -1 /tmp/t.out | tr '\n' ' ')
           done
           L end $(tail -3 /tmp/t.out | tr '\n' ' ')
+          exit 0
 
       - name: save
+        if: always()
         run: |
           set -o pipefail
           git config user.email b@x
           git config user.name b
           F=logs/${{ github.run_number }}.txt
+          mkdir -p logs
           L(){
             echo "$(date -u +%H:%M:%S) $*" >> $F
             git add $F >/dev/null 2>&1 || true
@@ -110,6 +113,7 @@ jobs:
             git push -q >/dev/null 2>&1 || true
             echo "LG $*"
           }
+          if [ -f nn/ckpt.pt ]; then
           cat > /tmp/sv.py <<'PY'
           import torch, json
           c = torch.load('nn/ckpt.pt', map_location='cpu')
@@ -120,16 +124,19 @@ jobs:
           torch.save({'model': {k: v.half() for k, v in sd.items()}, 'step': c.get('step', 0), 'vocab': c.get('vocab', voc)}, '/tmp/l.pt')
           print('SAVE step', c.get('step'))
           PY
-          python3 /tmp/sv.py > /tmp/sv.log 2>&1 || { L FAILsave $(tr '\n' ' ' < /tmp/sv.log); exit 1; }
-          L $(tr '\n' ' ' < /tmp/sv.log)
-          NEW=$(python3 -c "import torch;print(int(torch.load('/tmp/l.pt',map_location='cpu')['step']))")
-          OLD=$(python3 -c "import torch;print(int(torch.load('/tmp/p/last.pt',map_location='cpu')['step']))" 2>/dev/null || echo -1)
-          if [ "$NEW" -le "$OLD" ]; then
-            L skip old=$OLD new=$NEW
+          python3 /tmp/sv.py > /tmp/sv.log 2>&1 && L $(tr '\n' ' ' < /tmp/sv.log) || L FAILsave $(tr '\n' ' ' < /tmp/sv.log)
+          if [ -s /tmp/l.pt ]; then
+            NEW=$(python3 -c "import torch;print(int(torch.load('/tmp/l.pt',map_location='cpu')['step']))" 2>/dev/null || echo -1)
+            OLD=$(python3 -c "import torch;print(int(torch.load('/tmp/p/last.pt',map_location='cpu')['step']))" 2>/dev/null || echo -1)
+            if [ "$NEW" -le "$OLD" ]; then
+              L skip old=$OLD new=$NEW
+            else
+              gh release create weights --title "rolling-weights" -n "chenAI 45M rolling fp16 weights" >/dev/null 2>&1 || true
+              gh release upload weights /tmp/l.pt --clobber >/dev/null 2>&1 && L stacked $OLD $NEW || L FAILupload
+            fi
+          fi
           else
-            gh release create weights --title "rolling-weights" -n "chenAI 45M rolling fp16 weights" >/dev/null 2>&1 || true
-            gh release upload weights /tmp/l.pt --clobber || { L FAILupload; }
-            L stacked $OLD $NEW
+            L nosave
           fi
           PYTHONPATH=nn python3 nn/ask_3d.py > /tmp/q.txt 2>&1 || true
           L quiz $(tail -1 /tmp/q.txt)
