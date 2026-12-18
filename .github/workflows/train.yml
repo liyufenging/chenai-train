@@ -43,15 +43,40 @@ jobs:
           python3 -c "import numpy;print('numpy',numpy.__version__)" || { L FAILnumpy_import; exit 1; }
           python3 -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu 2>/tmp/pip2.log || L FAILtorch $(tail -2 /tmp/pip2.log)
           python3 -c "import torch;print('torch',torch.__version__)" || { L FAILtorch_import; exit 1; }
-          wget -q -T 120 -t 2 https://aka.doubaocdn.com/s/Lmg2S8Vfj0 -O c.zip || { L FAILcode; exit 1; }
-          wget -q -T 120 -t 2 https://aka.doubaocdn.com/s/KB0DlMBZpN -O d.zip || { L FAILcorpus; exit 1; }
+          ok=0
+          for i in 1 2 3; do
+            wget -q -T 120 -t 2 https://aka.doubaocdn.com/s/Lmg2S8Vfj0 -O c.zip && wget -q -T 120 -t 2 https://aka.doubaocdn.com/s/KB0DlMBZpN -O d.zip && ok=1 && break
+            L retry_dl $i; sleep 15
+          done
+          [ "$ok" = 1 ] || { L FAILdownload; exit 1; }
           unzip -oq c.zip && unzip -oq d.zip
           L unpacked nn=$(ls nn | wc -l) corpus=$(cat corpus/*.txt | wc -c)
-          mkdir -p /tmp/p
-          if gh release download weights -p last.pt -D /tmp/p --clobber 2>/dev/null && [ -s /tmp/p/last.pt ]; then
-            L has_prev $(du -h /tmp/p/last.pt | cut -f1)
+          rm -rf /tmp/p; mkdir -p /tmp/p
+          gh release download weights -D /tmp/p --clobber >/dev/null 2>&1 || true
+          ls -l /tmp/p | head -5
+          cat > /tmp/pick.py <<'PY'
+          import torch, glob, shutil, os
+          best, bs = None, -1
+          for f in glob.glob('/tmp/p/*.pt'):
+              try:
+                  s = int(torch.load(f, map_location='cpu').get('step', -1))
+              except Exception as e:
+                  print('skip', f, e); continue
+              print('found', os.path.basename(f), 'step', s)
+              if s > bs: best, bs = f, s
+          if best:
+              shutil.copy(best, '/tmp/p/best.pt')
+              print('PICK', os.path.basename(best), bs)
+          else:
+              print('NONE')
+          PY
+          python3 /tmp/pick.py > /tmp/pick.log 2>&1 || true
+          cat /tmp/pick.log
+          if [ -s /tmp/p/best.pt ]; then
+            cp /tmp/p/best.pt /tmp/p/last.pt; L has_prev $(tr '\n' ' ' < /tmp/pick.log)
           else
-            wget -q -T 180 -t 2 https://aka.doubaocdn.com/s/adsKTjOcvr -O /tmp/p/last.pt || { L FAILseed; exit 1; }
+            for i in 1 2 3; do wget -q -T 180 -t 2 https://aka.doubaocdn.com/s/adsKTjOcvr -O /tmp/p/last.pt && break; L retry_seed $i; sleep 15; done
+            [ -s /tmp/p/last.pt ] || { L FAILseed; exit 1; }
             L from_seed $(du -h /tmp/p/last.pt | cut -f1)
           fi
           cat > /tmp/up.py <<'PY'
@@ -131,8 +156,9 @@ jobs:
             if [ "$NEW" -le "$OLD" ]; then
               L skip old=$OLD new=$NEW
             else
+              rm -rf /tmp/ua; mkdir -p /tmp/ua; cp /tmp/l.pt /tmp/ua/last.pt
               gh release create weights --title "rolling-weights" -n "chenAI 45M rolling fp16 weights" >/dev/null 2>&1 || true
-              gh release upload weights /tmp/l.pt --clobber >/dev/null 2>&1 && L stacked $OLD $NEW || L FAILupload
+              gh release upload weights /tmp/ua/last.pt --clobber >/dev/null 2>&1 && L stacked $OLD $NEW || L FAILupload
             fi
           fi
           else
