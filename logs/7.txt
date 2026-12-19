@@ -2,3 +2,4 @@
 05:57:41 retry_dl 1
 05:59:59 retry_dl 2
 06:02:20 retry_dl 3
+06:02:36 FAILdownload
