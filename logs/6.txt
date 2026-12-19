@@ -63,3 +63,4 @@
 05:54:30 end 步 201450 loss 0.902 lr 1.7e-05 语料 462万 已跑 291 分 步 201500 loss 0.899 lr 1.7e-05 语料 462万 已跑 292 分 步 201550 loss 0.852 lr 1.7e-05 语料 462万 已跑 293 分
 05:54:33 SAVE step 201400
 05:54:42 stacked 187000 201400
+05:54:44 quiz FileNotFoundError: [Errno 2] No such file or directory: 'ckpt.pt'
