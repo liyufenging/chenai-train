@@ -64,3 +64,4 @@
 01:52:41 SAVE step 249000
 01:52:50 stacked 239600 249000
 01:52:53 quiz FileNotFoundError: [Errno 2] No such file or directory: 'ckpt.pt'
+01:52:54 DONE
