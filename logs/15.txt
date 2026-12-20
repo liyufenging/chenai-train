@@ -5,3 +5,4 @@
 11:52:55 has_prev found l.pt step 160400 found last.pt step 277400 PICK last.pt 277400
 11:52:58 LOADED step 277400 d 736 vocab 4168
 11:55:29 alive 步 277450 loss 0.860 lr 1.7e-05 语料 462万 已跑 1 分 步 277500 loss 0.899 lr 1.7e-05 语料 462万 已跑 2 分
+12:00:31 run 步 277700 loss 0.808 lr 1.7e-05 语料 462万 已跑 7 分
