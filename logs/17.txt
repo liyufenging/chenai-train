@@ -3,3 +3,4 @@
 21:47:20 retry_dl 2
 21:49:39 retry_dl 3
 21:49:55 FAILdownload
+21:49:56 nosave
