@@ -2,3 +2,4 @@
 06:51:21 retry_dl 1
 06:51:46 unpacked nn=11 corpus=13646385
 06:51:51 has_prev found l.pt step 160400 found last.pt step 267600 PICK last.pt 267600
+06:51:54 LOADED step 267600 d 736 vocab 4168
