@@ -4,3 +4,4 @@
 07:51:28 retry_dl 3
 07:51:45 FAILdownload
 07:51:46 nosave
+07:51:48 quiz python3: can't open file '/home/runner/work/chenai-train/chenai-train/nn/ask_3d.py': [Errno 2] No such file or directory
