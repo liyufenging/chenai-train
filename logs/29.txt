@@ -2,3 +2,4 @@
 08:33:02 unpacked nn=11 corpus=99867071
 08:33:07 has_prev found l.pt step 160400 found last.pt step 382600 PICK last.pt 382600
 08:33:11 LOADED step 382600 d 736 vocab 4168
+08:35:43 alive ★ 算术语料已加载 1294453 token（三池轮转强采） 步 382650 loss 3.809 lr 1.7e-05 语料 3462万 已跑 1 分
