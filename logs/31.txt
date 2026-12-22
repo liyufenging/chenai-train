@@ -3,3 +3,4 @@
 18:25:34 has_prev found l.pt step 160400 found last.pt step 405600 PICK last.pt 405600
 18:25:37 LOADED step 405600 d 736 vocab 4168
 18:28:09 alive ★ 算术语料已加载 1294453 token（三池轮转强采） 步 405650 loss 2.749 lr 1.7e-05 语料 3462万 已跑 1 分
+18:33:10 run 步 405850 loss 2.697 lr 1.7e-05 语料 3462万 已跑 7 分
