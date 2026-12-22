@@ -164,7 +164,7 @@ jobs:
           else
             L nosave
           fi
-          PYTHONPATH=nn python3 nn/ask_3d.py > /tmp/q.txt 2>&1 || true
+          (cd nn && PYTHONPATH=. python3 ask_3d.py) > /tmp/q.txt 2>&1 || true
           L quiz $(tail -1 /tmp/q.txt)
           L DONE
           curl -s -o /dev/null -w "next:%{http_code}\n" -X POST \
