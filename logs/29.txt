@@ -5,3 +5,4 @@
 08:35:43 alive ★ 算术语料已加载 1294453 token（三池轮转强采） 步 382650 loss 3.809 lr 1.7e-05 语料 3462万 已跑 1 分
 08:40:45 run ! 自动加课失败 [Errno 2] No such file or directory: '/home/runner/work/chenai-train/chenai-train/nn/teach_queue/done'
 08:45:46 run ! 自动加课失败 [Errno 2] No such file or directory: '/home/runner/work/chenai-train/chenai-train/nn/teach_queue/done'
+08:50:49 run 步 383150 loss 3.035 lr 1.7e-05 语料 3462万 已跑 16 分
