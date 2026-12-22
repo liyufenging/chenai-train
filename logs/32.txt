@@ -4,3 +4,4 @@
 23:21:08 LOADED step 417200 d 736 vocab 4168
 23:23:40 alive ★ 算术语料已加载 1294453 token（三池轮转强采） 步 417250 loss 2.592 lr 1.7e-05 语料 3462万 已跑 1 分
 23:28:41 run ! 自动加课失败 [Errno 2] No such file or directory: '/home/runner/work/chenai-train/chenai-train/nn/teach_queue/done'
+23:33:43 run ! 自动加课失败 [Errno 2] No such file or directory: '/home/runner/work/chenai-train/chenai-train/nn/teach_queue/done'
