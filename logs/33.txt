@@ -3,3 +3,4 @@
 04:16:19 has_prev found l.pt step 160400 found last.pt step 427200 PICK last.pt 427200
 04:16:22 LOADED step 427200 d 736 vocab 4168
 04:18:53 alive ★ 算术语料已加载 1294453 token（三池轮转强采） 步 427250 loss 2.661 lr 1.7e-05 语料 3462万 已跑 1 分
+04:23:55 run ! 自动加课失败 [Errno 2] No such file or directory: '/home/runner/work/chenai-train/chenai-train/nn/teach_queue/done'
