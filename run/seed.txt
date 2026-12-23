@@ -1,1 +1,1 @@
-kick 2026-12-22T13:40+08:00 corpus3462w
+kick 2026-12-23T13:14+08:00 lr-restart-1e-4 preempt-run33
