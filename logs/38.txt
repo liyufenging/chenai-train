@@ -15,3 +15,4 @@
 16:05:23 run 步 452450 loss 2.872 lr 9.9e-05 语料 13885万 已跑 52 分
 16:10:24 run 步 452700 loss 2.895 lr 9.9e-05 语料 13885万 已跑 57 分
 16:15:26 run 步 452950 loss 2.886 lr 9.8e-05 语料 13885万 已跑 62 分
+16:20:28 run ! 自动加课失败 [Errno 2] No such file or directory: '/home/runner/work/chenai-train/chenai-train/nn/teach_queue/done'
