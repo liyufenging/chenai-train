@@ -1,1 +1,1 @@
-kick 2026-12-23T13:14+08:00 lr-restart-1e-4 preempt-run33
+kick 2026-12-23T21:10+08:00 dialog-corpus-1e8 small-pool-decay
