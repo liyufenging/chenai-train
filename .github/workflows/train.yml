@@ -45,7 +45,7 @@ jobs:
           python3 -c "import torch;print('torch',torch.__version__)" || { L FAILtorch_import; exit 1; }
           ok=0
           for i in 1 2 3; do
-            wget -q -T 120 -t 2 https://aka.doubaocdn.com/s/0Y3kUxN9bS -O c.zip && wget -q -T 180 -t 2 https://aka.doubaocdn.com/s/BqCWrYLZjw -O d.zip && ok=1 && break
+            wget -q -T 120 -t 2 https://aka.doubaocdn.com/s/0Y3kUxN9bS -O c.zip && wget -q -T 180 -t 2 https://aka.doubaocdn.com/s/asdEDi2eP0 -O d.zip && ok=1 && break
             L retry_dl $i; sleep 15
           done
           [ "$ok" = 1 ] || { L FAILdownload; exit 1; }
@@ -88,8 +88,17 @@ jobs:
               print('MISMATCH', sd['tok.weight'].shape[0], len(voc)); raise SystemExit(1)
           if 'head.weight' in sd:
               sd['head.weight'] = sd['tok.weight']
+          CTX = 512
+          p = sd['pos.weight']
+          if p.shape[0] != CTX:
+              old = p.shape[0]
+              if old < CTX:
+                  sd['pos.weight'] = torch.cat([p, p[-1:].repeat(CTX - old, 1)], 0)
+              else:
+                  sd['pos.weight'] = p[:CTX]
+              print('pos', old, '->', sd['pos.weight'].shape[0])
           torch.save({'model': sd, 'step': int(c.get('step', 0)), 'vocab': voc}, 'nn/ckpt.pt')
-          print('LOADED step', c.get('step'), 'd', sd['tok.weight'].shape[1], 'vocab', len(voc))
+          print('LOADED step', c.get('step'), 'd', sd['tok.weight'].shape[1], 'ctx', sd['pos.weight'].shape[0], 'vocab', len(voc))
           PY
           python3 /tmp/up.py > /tmp/up.log 2>&1 || { L FAILup $(tr '\n' ' ' < /tmp/up.log); exit 1; }
           L $(tr '\n' ' ' < /tmp/up.log)
@@ -109,7 +118,7 @@ jobs:
             echo "R $*"
           }
           cd nn
-          timeout 17600 python3 -u train_loop.py --batch 4 --d 736 --layer 6 --ctx 256 --ckpt-every 200 --lr 1.66e-4 --lr-peak 1e-4 --lr-base 437000 --lr-cycle 120000 --lr-warm 6000 > /tmp/t.out 2>&1 &
+          timeout 17600 python3 -u train_loop.py --batch 4 --d 736 --layer 6 --ctx 512 --ckpt-every 200 --lr 1.66e-4 --lr-peak 1e-4 --lr-base 437000 --lr-cycle 120000 --lr-warm 6000 > /tmp/t.out 2>&1 &
           P=$!
           cd ..
           sleep 150
