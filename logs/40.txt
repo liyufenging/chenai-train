@@ -1,3 +1,4 @@
 01:02:56 START cores=4
 01:03:48 unpacked nn=9 corpus=396533145
 01:03:56 has_prev found l.pt step 160400 found last.pt step 476200 PICK last.pt 476200
+01:03:58 LOADED step 476200 d 736 vocab 4168
