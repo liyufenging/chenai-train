@@ -1,1 +1,1 @@
-kick 2026-12-23T21:10+08:00 dialog-corpus-1e8 small-pool-decay
+kick 2026-12-24T20:47+08:00 ctx512-readcomp-14M
