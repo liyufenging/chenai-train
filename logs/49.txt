@@ -5,3 +5,4 @@
 06:47:13 alive ★ 奖惩闭环开启 · 每 500 步测验一次 · 当前难度 2 位 ★ 学习率重启 · peak 1.00e-04 · base 437000 · warm 6000 · cycle 120000
 06:52:14 run 步 525100 loss 2.628 lr 3.0e-05 语料 28741万 已跑 4 分
 06:57:17 run ! 自动加课失败 [Errno 2] No such file or directory: '/home/runner/work/chenai-train/chenai-train/nn/teach_queue/done'
+07:02:18 run 步 525350 loss 2.565 lr 3.0e-05 语料 28741万 已跑 15 分
