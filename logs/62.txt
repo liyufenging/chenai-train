@@ -8,3 +8,4 @@
 09:21:32 run 步 556000 loss 2.465 lr 5.5e-05 语料 2563万 已跑 17 分 · 奖惩 正确率0.50/均0.44 难度2位 池9题 权重2 · 语言 会1.00 池51题 已放一边0题
 09:26:33 run 步 556000 loss 2.465 lr 5.5e-05 语料 2563万 已跑 17 分 · 奖惩 正确率0.50/均0.44 难度2位 池9题 权重2 · 语言 会1.00 池51题 已放一边0题
 09:31:35 run ! 自动加课失败 [Errno 2] No such file or directory: '/home/runner/work/chenai-train/chenai-train/nn/teach_queue/done'
+09:36:36 run ! 自动加课失败 [Errno 2] No such file or directory: '/home/runner/work/chenai-train/chenai-train/nn/teach_queue/done'
