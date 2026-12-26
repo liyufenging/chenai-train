@@ -63,3 +63,4 @@
 07:22:50 end ★ 算术语料更新 1969069 token ! 自动加课失败 [Errno 2] No such file or directory: '/home/runner/work/chenai-train/chenai-train/nn/teach_queue/done' ! 自动加课失败 [Errno 2] No such file or directory: '/home/runner/work/chenai-train/chenai-train/nn/teach_queue/done'
 07:22:53 SAVE step 553600
 07:23:16 stacked 549000 553600
+07:23:27 quiz 正确 11/12
