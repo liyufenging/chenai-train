@@ -5,3 +5,4 @@
 19:03:28 alive ★ 并行分片 0/4 · 每 2000 步参数平均 ★ 学习率重启 · peak 1.00e-04 · base 554000 · warm 4000 · cycle 50000
 19:08:29 run ★ 学习率重启 · peak 1.00e-04 · base 554000 · warm 4000 · cycle 50000
 19:13:31 run ★ 学习率重启 · peak 1.00e-04 · base 554000 · warm 4000 · cycle 50000
+19:18:32 run ★ 学习率重启 · peak 1.00e-04 · base 554000 · warm 4000 · cycle 50000
