@@ -1,1 +1,1 @@
-kick 2026-12-26T16:08+08:00 reward-visible
+kick 2026-12-26T16:14+08:00 dialog-mix-lr04
