@@ -18,6 +18,10 @@ jobs:
   t:
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -31,6 +35,7 @@ jobs:
           F=logs/${{ github.run_number }}.txt
           mkdir -p logs
           L(){
+            if [ "${{ matrix.shard }}" != "0" ]; then echo "S $*"; return; fi
             echo "$(date -u +%H:%M:%S) $*" >> $F
             git add $F >/dev/null 2>&1 || true
             git commit -qm l >/dev/null 2>&1 || true
@@ -45,7 +50,7 @@ jobs:
           python3 -c "import torch;print('torch',torch.__version__)" || { L FAILtorch_import; exit 1; }
           ok=0
           for i in 1 2 3; do
-            wget -q -T 180 -t 2 https://aka.doubaocdn.com/s/x7hfYVtkNu -O c.zip && wget -q -T 300 -t 2 https://aka.doubaocdn.com/s/IQtoWfba6Y -O d1.zip && wget -q -T 300 -t 2 https://aka.doubaocdn.com/s/aZ0xeYjoJc -O d2.zip && ok=1 && break
+            wget -q -T 180 -t 2 https://aka.doubaocdn.com/s/FFljQCJ3fX -O c.zip && wget -q -T 300 -t 2 https://aka.doubaocdn.com/s/IQtoWfba6Y -O d1.zip && wget -q -T 300 -t 2 https://aka.doubaocdn.com/s/aZ0xeYjoJc -O d2.zip && ok=1 && break
             L retry_dl $i; sleep 15
           done
           [ "$ok" = 1 ] || { L FAILdownload; exit 1; }
@@ -115,6 +120,7 @@ jobs:
           git config user.name b
           F=logs/${{ github.run_number }}.txt
           L(){
+            if [ "${{ matrix.shard }}" != "0" ]; then echo "S $*"; return; fi
             echo "$(date -u +%H:%M:%S) $*" >> $F
             git add $F >/dev/null 2>&1 || true
             git commit -qm l >/dev/null 2>&1 || true
@@ -123,7 +129,7 @@ jobs:
             echo "R $*"
           }
           cd nn
-          timeout 17600 python3 -u train_loop.py --batch 4 --d 736 --layer 6 --ctx 512 --ckpt-every 200 --lr 1.66e-4 --lr-peak 1e-4 --lr-base 554000 --lr-cycle 50000 --lr-warm 4000 --reward 1 --reward-every 500 --bf16 1 > /tmp/t.out 2>&1 &
+          timeout 17600 python3 -u train_loop.py --batch 4 --d 736 --layer 6 --ctx 512 --ckpt-every 200 --lr 1.66e-4 --lr-peak 1e-4 --lr-base 554000 --lr-cycle 50000 --lr-warm 4000 --reward 1 --reward-every 500 --bf16 1 --shard ${{ matrix.shard }} --nshard 4 --sync-every 2000 --sync-wait 600 > /tmp/t.out 2>&1 &
           P=$!
           cd ..
           sleep 150
@@ -137,7 +143,7 @@ jobs:
           exit 0
 
       - name: save
-        if: always()
+        if: always() && matrix.shard == 0
         run: |
           set -o pipefail
           git config user.email b@x
@@ -145,6 +151,7 @@ jobs:
           F=logs/${{ github.run_number }}.txt
           mkdir -p logs
           L(){
+            if [ "${{ matrix.shard }}" != "0" ]; then echo "S $*"; return; fi
             echo "$(date -u +%H:%M:%S) $*" >> $F
             git add $F >/dev/null 2>&1 || true
             git commit -qm l >/dev/null 2>&1 || true
