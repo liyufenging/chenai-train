@@ -10,3 +10,4 @@
 09:31:35 run ! 自动加课失败 [Errno 2] No such file or directory: '/home/runner/work/chenai-train/chenai-train/nn/teach_queue/done'
 09:36:36 run ! 自动加课失败 [Errno 2] No such file or directory: '/home/runner/work/chenai-train/chenai-train/nn/teach_queue/done'
 09:41:38 run 步 556450 loss 2.429 lr 6.5e-05 语料 2563万 已跑 37 分 · 奖惩 正确率0.50/均0.44 难度2位 池9题 权重2 · 语言 会1.00 池51题 已放一边0题
+09:46:40 run 步 556700 loss 2.444 lr 7.1e-05 语料 2563万 已跑 42 分 · 奖惩 正确率0.62/均0.50 难度2位 池12题 权重2 · 语言 会1.00 池51题 已放一边0题
