@@ -1,1 +1,1 @@
-kick 2026-12-26T16:35+08:00 fast-4threads-cycle50k
+kick 2026-12-26T16:42+08:00 bf16-on
