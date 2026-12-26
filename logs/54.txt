@@ -2,3 +2,4 @@
 07:24:24 unpacked nn=10 corpus=792878767
 07:24:29 has_prev found l.pt step 160400 found last.pt step 553600 PICK last.pt 553600
 07:24:32 LOADED step 553600 d 736 ctx 512 vocab 4668
+07:27:03 alive ★ 奖惩闭环开启 · 每 500 步测验一次 · 当前难度 2 位 ★ 学习率重启 · peak 1.00e-04 · base 437000 · warm 6000 · cycle 120000
