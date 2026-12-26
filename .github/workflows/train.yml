@@ -45,7 +45,7 @@ jobs:
           python3 -c "import torch;print('torch',torch.__version__)" || { L FAILtorch_import; exit 1; }
           ok=0
           for i in 1 2 3; do
-            wget -q -T 180 -t 2 https://aka.doubaocdn.com/s/49yJBmYVt5 -O c.zip && wget -q -T 300 -t 2 https://aka.doubaocdn.com/s/IQtoWfba6Y -O d1.zip && wget -q -T 300 -t 2 https://aka.doubaocdn.com/s/aZ0xeYjoJc -O d2.zip && ok=1 && break
+            wget -q -T 180 -t 2 https://aka.doubaocdn.com/s/jLnJTekQez -O c.zip && wget -q -T 300 -t 2 https://aka.doubaocdn.com/s/IQtoWfba6Y -O d1.zip && wget -q -T 300 -t 2 https://aka.doubaocdn.com/s/aZ0xeYjoJc -O d2.zip && ok=1 && break
             L retry_dl $i; sleep 15
           done
           [ "$ok" = 1 ] || { L FAILdownload; exit 1; }
@@ -123,7 +123,7 @@ jobs:
             echo "R $*"
           }
           cd nn
-          timeout 17600 python3 -u train_loop.py --batch 4 --d 736 --layer 6 --ctx 512 --ckpt-every 200 --lr 1.66e-4 --lr-peak 1e-4 --lr-base 554000 --lr-cycle 100000 --lr-warm 4000 --reward 1 --reward-every 500 > /tmp/t.out 2>&1 &
+          timeout 17600 python3 -u train_loop.py --batch 4 --d 736 --layer 6 --ctx 512 --ckpt-every 200 --lr 1.66e-4 --lr-peak 1e-4 --lr-base 554000 --lr-cycle 50000 --lr-warm 4000 --reward 1 --reward-every 500 > /tmp/t.out 2>&1 &
           P=$!
           cd ..
           sleep 150
