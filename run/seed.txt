@@ -1,1 +1,1 @@
-kick 2026-12-26T16:42+08:00 bf16-on
+kick 2026-12-26T16:50+08:00 4shard-parallel
