@@ -3,3 +3,4 @@
 19:25:56 has_prev found l.pt step 160400 found last.pt step 578400 PICK last.pt 578400
 19:25:59 LOADED step 578400 d 736 ctx 512 vocab 4668
 19:28:31 alive ★ 学习率重启 · peak 1.00e-04 · base 554000 · warm 4000 · cycle 50000 步 578450 loss 2.366 lr 6.8e-05 语料 2563万 已跑 2 分
+19:33:32 run ! 自动加课失败 [Errno 2] No such file or directory: '/home/runner/work/chenai-train/chenai-train/nn/teach_queue/done'
