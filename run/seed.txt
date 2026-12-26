@@ -1,1 +1,1 @@
-kick 2026-12-25T13:28+08:00 reward-loop
+kick 2026-12-26T16:08+08:00 reward-visible
