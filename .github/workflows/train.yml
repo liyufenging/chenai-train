@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: ct
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   t:
