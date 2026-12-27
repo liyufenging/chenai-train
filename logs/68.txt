@@ -2,3 +2,4 @@
 05:23:02 unpacked nn=10 corpus=291020762
 05:23:08 has_prev found l.pt step 160400 found last.pt step 597400 PICK last.pt 597400
 05:23:11 LOADED step 597400 d 736 ctx 512 vocab 4668
+05:25:43 alive ★ 并行分片 0/4 · 每 2000 步参数平均 ★ 学习率重启 · peak 1.00e-04 · base 554000 · warm 4000 · cycle 50000
