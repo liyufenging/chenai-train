@@ -3,3 +3,4 @@
 06:03:29 has_prev found l.pt step 160400 found last.pt step 597400 PICK last.pt 597400
 06:03:32 LOADED step 597400 d 736 ctx 512 vocab 4668
 06:06:04 alive ★ 语言奖惩：本轮会 1/16 · 池里还剩 51 题 · 已放一边 0 题 步 597500 loss 3.756 lr 1.3e-05 SFT 607万 已跑 2 分 · 语言 会0.06 池51题 已放一边0题
+06:11:05 run 步 597700 loss 3.760 lr 2.6e-05 SFT 607万 已跑 7 分 · 语言 会0.06 池51题 已放一边0题
