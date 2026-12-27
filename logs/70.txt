@@ -1,1 +1,2 @@
 05:53:05 START cores=4
+05:53:50 unpacked nn=10 corpus=291020762
