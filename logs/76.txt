@@ -2,3 +2,4 @@
 08:10:09 unpacked nn=11 corpus=360368218
 08:10:15 has_prev found l.pt step 160400 found last.pt step 601600 PICK last.pt 601600
 08:10:18 LOADED step 601600 d 736 ctx 512 vocab 4668
+08:12:49 alive 步 601750 loss 3.694 lr 5.9e-05 SFT 303万 已跑 1 分 步 601800 loss 3.658 lr 5.9e-05 SFT 303万 已跑 2 分
