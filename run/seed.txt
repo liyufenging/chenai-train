@@ -1,1 +1,1 @@
-kick 2026-12-27T14:00+08:00 sft-on-code14
+kick 2026-12-27T15:48+08:00 start-run73-8shard
