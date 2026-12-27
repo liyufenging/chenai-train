@@ -3,3 +3,4 @@
 23:42:16 has_prev found l.pt step 160400 found last.pt step 676000 PICK last.pt 676000
 23:42:19 LOADED step 676000 d 736 ctx 512 vocab 4668
 23:44:50 alive 步 676150 loss 3.715 lr 6.0e-06 SFT 303万 已跑 2 分 步 676200 loss 3.636 lr 6.0e-06 SFT 303万 已跑 2 分
+23:49:52 run 步 676650 loss 3.657 lr 6.0e-06 SFT 303万 已跑 7 分 · 语言 会0.00 池51题 已放一边0题
