@@ -8,3 +8,4 @@
 05:40:47 run ★ 学习率重启 · peak 1.00e-04 · base 554000 · warm 4000 · cycle 50000
 05:45:49 run ★ 学习率重启 · peak 1.00e-04 · base 554000 · warm 4000 · cycle 50000
 05:50:50 run ★ 学习率重启 · peak 1.00e-04 · base 554000 · warm 4000 · cycle 50000
+05:52:29 SAVE step 597400
