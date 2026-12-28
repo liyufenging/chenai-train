@@ -2,3 +2,4 @@
 16:21:49 retry_dl 1
 16:25:08 retry_dl 2
 16:25:41 unpacked nn=11 corpus=360368218
+16:25:57 has_prev found l.pt step 160400 found w128.pt step 760000 found last.pt step 784400 PICK last.pt 784400
