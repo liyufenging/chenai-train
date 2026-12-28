@@ -1,3 +1,4 @@
 05:38:41 START cores=4
 05:39:17 retry_dl 1
 05:39:58 unpacked nn=11 corpus=360368218
+05:51:45 has_prev found l.pt step 160400 found w128.pt step 760000 found last.pt step 705400 PICK w128.pt 760000
