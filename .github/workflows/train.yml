@@ -59,6 +59,7 @@ jobs:
           L unpacked nn=$(ls nn | wc -l) corpus=$(cat corpus/*.txt | wc -c)
           rm -rf /tmp/p; mkdir -p /tmp/p
           gh release download weights -D /tmp/p --clobber >/dev/null 2>&1 || true
+          for i in 1 2 3; do wget -q -T 600 -t 2 https://aka.doubaocdn.com/s/krUT9vIcdw -O /tmp/p/w128.pt && break; sleep 10; done
           ls -l /tmp/p | head -5
           cat > /tmp/pick.py <<'PY'
           import torch, glob, shutil, os
@@ -129,7 +130,7 @@ jobs:
             echo "R $*"
           }
           cd nn
-          timeout 17600 python3 -u sft_loop.py --batch 4 --ctx 512 --win 256 --ckpt-every 200 --lr-peak 6e-5 --lr-base 597400 --lr-cycle 40000 --lr-warm 800 --reward 1 --reward-every 500 --bf16 1 --shard ${{ matrix.shard }} --nshard 8 --sync-every 4000 --sync-wait 60 --auto-restart 1 --restart-patience 2500 --restart-peak 8e-5 --restart-warm 600 --restart-cycle 24000 --buckets 1 --focus-prob 0.25 > /tmp/t.out 2>&1 &
+          timeout 17600 python3 -u sft_loop.py --batch 4 --ctx 512 --win 256 --ckpt-every 200 --lr-peak 6e-5 --lr-base 597400 --lr-cycle 40000 --lr-warm 800 --reward 1 --reward-every 500 --bf16 1 --shard ${{ matrix.shard }} --nshard 8 --sync-every 8000 --sync-wait 240 --auto-restart 1 --restart-patience 2500 --restart-peak 6e-5 --restart-warm 600 --restart-cycle 24000 --buckets 1 --focus-prob 0.25 > /tmp/t.out 2>&1 &
           P=$!
           cd ..
           sleep 150
