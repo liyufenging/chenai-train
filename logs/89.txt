@@ -4,3 +4,4 @@
 14:15:54 LOADED step 795000 d 1024 ctx 512 vocab 4668
 14:18:25 alive SFT 数据就绪 · 292 万 token · 窗口 256 步 795050 loss 2.912 lr 6.0e-06 SFT 292万 已跑 1 分
 14:23:28 run 步 795250 loss 2.720 lr 6.0e-06 SFT 292万 已跑 7 分
+14:28:30 run 步 795450 loss 2.775 lr 6.0e-06 SFT 292万 已跑 12 分
