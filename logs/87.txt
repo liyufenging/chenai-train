@@ -4,3 +4,4 @@
 08:36:00 retry_dl 3
 08:36:17 FAILdownload
 08:36:18 nosave
+08:36:20 quiz /home/runner/work/_temp/2848981f-450f-41c9-a0ff-9b2ef409c6cb.sh: line 41: cd: nn: No such file or directory
