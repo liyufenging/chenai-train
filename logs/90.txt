@@ -2,3 +2,4 @@
 19:28:00 unpacked nn=11 corpus=360368218
 19:30:25 has_prev found l.pt step 160400 found w128.pt step 760000 found last.pt step 806000 PICK last.pt 806000
 19:30:28 LOADED step 806000 d 1024 ctx 512 vocab 4668
+19:33:00 alive SFT 数据就绪 · 292 万 token · 窗口 256 步 806050 loss 2.473 lr 6.0e-06 SFT 292万 已跑 2 分
