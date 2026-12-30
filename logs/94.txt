@@ -1,1 +1,2 @@
 17:43:44 START cores=4
+17:47:11 retry_dl 1
