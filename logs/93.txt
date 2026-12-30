@@ -2,3 +2,4 @@
 11:53:59 unpacked nn=11 corpus=360368218
 11:54:13 has_prev found l.pt step 160400 found w128.pt step 760000 found last.pt step 831800 PICK last.pt 831800
 11:54:17 LOADED step 831800 d 1024 ctx 512 vocab 4668
+11:56:48 alive ★ 自驱：答案长度分桶 {'短': '122万', '中': '131万', '长': '39万'}，越停滞的段权重越大 SFT 数据就绪 · 292 万 token · 窗口 256
