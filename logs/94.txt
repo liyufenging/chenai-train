@@ -5,3 +5,4 @@
 18:11:53 has_prev found l.pt step 160400 found w128.pt step 760000 found last.pt step 831800 PICK last.pt 831800
 18:11:57 LOADED step 831800 d 1024 ctx 512 vocab 4668
 18:14:29 alive SFT 数据就绪 · 292 万 token · 窗口 256 步 831850 loss 2.025 lr 6.0e-06 SFT 292万 已跑 2 分
+18:19:31 run 步 831950 loss 2.028 lr 6.0e-06 SFT 292万 已跑 7 分
