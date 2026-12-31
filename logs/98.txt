@@ -3,3 +3,4 @@
 14:58:59 has_prev found l.pt step 160400 found w128.pt step 760000 found last.pt step 869400 PICK last.pt 869400
 14:59:01 LOADED step 869400 d 1024 ctx 512 vocab 4668
 15:01:33 alive SFT 数据就绪 · 292 万 token · 窗口 256 步 869450 loss 1.374 lr 6.0e-06 SFT 292万 已跑 1 分
+15:06:35 run 步 869650 loss 1.560 lr 6.0e-06 SFT 292万 已跑 7 分 · 语言 会1.00 池51题 已放一边0题
