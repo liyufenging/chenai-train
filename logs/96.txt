@@ -1,2 +1,3 @@
 04:08:21 START cores=4
 04:09:07 unpacked nn=11 corpus=360368218
+04:19:17 has_prev found l.pt step 160400 found w128.pt step 760000 found last.pt step 848400 PICK last.pt 848400
